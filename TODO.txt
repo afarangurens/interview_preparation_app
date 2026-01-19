@@ -1,0 +1,149 @@
+I have a technical interview with EPAM next Tuesday for a Senior Python Developer position, and I want to build a small web app to gamify my preparation.
+
+Context about the interview:
+
+Role: Senior Python Developer at EPAM.
+
+Interview format:
+
+Theoretical questions on Python core concepts.
+
+Live coding tasks where I need to write and explain clean, efficient code.
+
+Focus on best practices, error handling, and clarity of explanation.
+
+In a previous EPAM process, I was asked about:
+
+Python internals and memory management:
+
+Integer interning (e.g. reuse of integers from -5 to 255 instead of creating multiple objects).
+
+Object identity and small immutable singletons (e.g. () for empty tuple, a = (); b = (); a is b == True, and similar patterns).
+
+Decorators and higher-order functions:
+
+I had to design a decorator factory to log function calls to a file, something like:
+
+python
+def file_logger(file_name):
+    def logger(func):
+        def wrapper(*args, **kwargs):
+            try:
+                result = func(*args, **kwargs)
+                log_entry = f"[SUCCE] {func.__name__} returned: {repr(result)}\n"
+            except Exception as e:
+                result = None
+                log_entry = f"[ERROR] {func.__name__} raised: {str(e)}\n"
+            try:
+                with open(file_name, "a") as f:
+                    f.write(log_entry)
+            except Exception as log_error:
+                print(f"Failed to write log: {log_error}")
+            return result
+        return wrapper
+    return logger
+File handling, context managers, and general Python “essentials”.
+
+My current gaps and goals:
+
+I feel weak on:
+
+File handling and the I/O APIs (text vs binary, buffering, encodings).
+
+Context managers (with syntax, implementing __enter__/__exit__).
+
+Deeper Python internals (memory model, interning, mutability, identity vs equality).
+
+I want:
+
+A focused knowledge base of high-quality Q&A (multiple choice and short-answer) tailored to EPAM-style senior Python interviews.
+
+Coverage of topics like: decorators, generators, iterators, OOP in Python, exceptions, context managers, standard library essentials, concurrency basics, and typical algorithm/coding questions at senior level.
+
+A way to practice under light time pressure and simulate explaining my reasoning out loud.
+
+Project idea:
+
+Build a small web app (I’m a senior Python backend dev, comfortable with Django/Flask/FastAPI, JS, SQL, etc.) that:
+
+Shows quiz questions (multiple choice and possibly “type the answer”) drawn from a curated pool.
+
+Tracks my performance per topic (e.g. decorators, memory model, file I/O, context managers).
+
+Supports some simple “spaced repetition” or at least:
+
+Re-showing incorrectly answered questions more frequently.
+
+A daily session with a limited, focused set of questions.
+
+Has decent UX/UI so practice feels like a small game, not just a boring list.
+
+What I need from you:
+
+Help me design the study system:
+
+Identify the most important Python topics and subtopics for a Senior Python Developer interview at EPAM.
+
+For each topic, propose 5–10 concrete question examples (short descriptions are fine at first; we can later expand to full question + 4 options + correct answer).
+
+Suggest an efficient learning methodology for the short time frame:
+
+How to combine spaced repetition, active recall, and short coding exercises.
+
+How to schedule my practice sessions between now and Tuesday to maximize retention and confidence.
+
+Help me design the quiz web app:
+
+Propose a minimal but solid feature set for v1 of the app focused on:
+
+Question bank structure (schema: topics, difficulty, options, tags, last_seen, success_rate, etc.).
+
+Quiz modes (e.g. “mixed practice”, “by topic”, “only mistakes”, “timed rounds”).
+
+Basic UI flows: home screen → pick mode → question screen → feedback → stats.
+
+Suggest a simple, realistic tech stack given my background:
+
+Backend (e.g. FastAPI or Django) and data storage (e.g. SQLite/Postgres with a simple schema).
+
+Frontend approach (minimal HTML/JS or a small framework) that keeps implementation time low but gives a pleasant UX.
+
+Outline the core data models and key API endpoints needed.
+
+Turn this into a concrete plan:
+
+Step-by-step roadmap for the next few days:
+
+Day-by-day breakdown of:
+
+What to study.
+
+What to implement in the app.
+
+When/how to do mock interview-style coding and explanation practice.
+
+Clear priorities: what must be covered vs what is “nice to have” if there is time.
+
+Constraints:
+
+Time is limited: the interview is next Tuesday.
+
+I cannot use AI tools or a second monitor during the interview, so I need to build strong recall and intuition, not just recognition.
+
+I want the output to be highly actionable: specific topic lists, concrete examples of questions, and a pragmatic implementation plan for the app.
+
+Please:
+
+Start by:
+
+Listing and structuring the key Python topics/subtopics for EPAM-level Senior Python interviews.
+
+Proposing a small initial batch of 20–30 high-yield questions (just text descriptions for now).
+
+Then:
+
+Propose the app structure (models, endpoints, quiz modes, basic UX) in a way that I can start coding today.
+
+Finally:
+
+Give me a compact 2 day study + build schedule aligned with this plan.
